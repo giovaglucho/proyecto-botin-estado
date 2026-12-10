@@ -4,17 +4,19 @@
   "updated": "2026-12-10",
   "progressNote": "El porcentaje pondera cada tarea por un peso estimado de esfuerzo: hecho cuenta entero, en desarrollo la mitad. Bajó al sumar la Fase 4.",
   "latest": {
-    "title": "Comparativa · qué nos falta",
+    "title": "M8 · Sensación rápida",
     "date": "2026-12-10",
-    "image": "media/fidelidad.jpg",
-    "video": "media/m7_video.mp4",
-    "poster": "media/m7_video.jpg",
+    "image": "media/m8_playtest.jpg",
+    "video": "media/m8_video.mp4",
+    "poster": "media/m8_video.jpg",
     "points": [
-      "Seis análisis: mecánicas, movimiento y combate, animación y arte, interfaz, sonido, online y contenido",
-      "Fidelidad global estimada 26 %: las reglas están cerca, la presentación lejos",
-      "Lo que más se nota: sin animaciones, sin sonido, mundo de cajas enorme y no se puede salir de la ciudad",
-      "Nueva Fase 4 con ocho hitos (M8–M15), empezando por velocidades, post-proceso y primeros sonidos",
-      "El video es el de M7, el último estado jugable"
+      "Velocidades a pie del archivo de datos del original: trote 4,25, sprint 6, agachado 2,25; más lento armado, apuntando, con carga y rendido",
+      "Cámara con las poses y transiciones del original: sprint, agachado, derribado y coche; cambio de hombro con Q",
+      "Disparo con dispersión que crece por bala, patada de cámara, retroceso por arma y temblor al recibir impactos",
+      "Post-proceso que antes no se dibujaba: bloom, color, viñeta y oclusión ambiental con los valores de la ciudad",
+      "Primeros 28 sonidos propios, sintetizados por código: disparos por tipo de arma, pasos, impactos, alarma, taladro, motor e interfaz",
+      "Coches con sus km/h publicadas por modelo y avisos que se apilan en pantalla",
+      "Este es el primer video con sonido"
     ]
   },
   "phases": [
@@ -174,8 +176,10 @@
         },
         {
           "name": "M8 · Sensación rápida: velocidades, post-proceso y primeros sonidos",
-          "state": "todo",
-          "weight": 3
+          "state": "done",
+          "weight": 3,
+          "date": "2026-12-10",
+          "image": "media/m8_playtest.jpg"
         },
         {
           "name": "M9 · Personaje vivo: cápsula, malla real y animaciones",
@@ -254,6 +258,10 @@
   ],
   "gallery": [
     {
+      "src": "media/m8_playtest.jpg",
+      "caption": "M8 · Ráfaga con dispersión, patada y sonido propio"
+    },
+    {
       "src": "media/fidelidad.jpg",
       "caption": "Comparativa · fidelidad estimada por área"
     },
@@ -301,6 +309,11 @@
   "log": [
     {
       "date": "2026-12-10",
+      "title": "M8 · Sensación rápida",
+      "text": "Velocidades, cámara y sensación de arma con los datos del original; post-proceso arreglado; 28 sonidos propios; coches con sus km/h por modelo. 222 tests en verde."
+    },
+    {
+      "date": "2026-12-10",
       "title": "Comparativa con el juego de referencia",
       "text": "Seis análisis por área: fidelidad global estimada 26 %. Nueva Fase 4 con los hitos M8–M15 para cerrar la brecha."
     },
@@ -341,9 +354,9 @@
     }
   ],
   "fidelity": {
-    "overall": 26,
+    "overall": 30,
     "image": "media/fidelidad.jpg",
-    "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio.",
+    "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio. Actualizada tras M8.",
     "areas": [
       {
         "name": "Mecánicas y bucle",
@@ -352,8 +365,8 @@
       },
       {
         "name": "Movimiento, físicas y combate",
-        "pct": 33,
-        "gap": "Controlador con cápsula, retroceso, coches con tracción y derrape"
+        "pct": 40,
+        "gap": "Controlador con cápsula, coches con tracción y derrape, granadas"
       },
       {
         "name": "HUD, interfaz y menús",
@@ -367,13 +380,13 @@
       },
       {
         "name": "Animación, arte y mundo",
-        "pct": 14,
-        "gap": "Personaje real con animaciones, post-proceso, ciudad comprimida"
+        "pct": 17,
+        "gap": "Personaje real con animaciones, ciudad comprimida, materiales"
       },
       {
         "name": "Sonido",
-        "pct": 5,
-        "gap": "Todo: disparos, coches, alarmas, ambiente"
+        "pct": 20,
+        "gap": "Ambiente, motor con marchas, voces, mezcla y sonidos medidos de referencia"
       }
     ]
   }
