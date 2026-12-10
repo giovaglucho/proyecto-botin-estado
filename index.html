@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estado de Proyecto Botín</title>
+<meta name="claude:search" content="Página de estado de un juego de policías y ladrones en desarrollo: porcentaje de avance con barra por fases, tareas hechas, en desarrollo y próximas, video del último hito, galería de capturas y registro de cambios. Estilo oscuro como el HUD del juego.">
+<meta name="theme-color" content="#0E141B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a status report for one person checking from a phone
+   IDEA the game's own HUD: dark panels, role pills, segmented armour bar
+   PICTURE one wide segmented bar, a segment per phase sized by its weight, filled as far as it is done
+   COLOUR slate ground #0E141B, ink #E8EEF2, light blue #74C3E8 for done, gold #F2B544 for in progress, orange #E8875A for the latest
+   TYPE Barlow Condensed 700 for titles and figures + Barlow for text
+   LAYOUT laptop: title and big % across the top, bar full width, video beside the latest points; phone: stacked in that order */
+:root{color-scheme:dark;--bg:#0E141B;--panel:#121B24;--card:#1B2733;--line:#2E4152;--track:#2A3540;--ink:#E8EEF2;--soft:#C9D4DD;--muted:#8597A8;--done:#74C3E8;--doing:#F2B544;--hot:#E8875A;--ok:#8FD19E}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+h1,h2,h3,.fig-num{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
+h3{font-size:22px}
+p{margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+.tag{color:var(--soft);margin-top:10px;max-width:60ch}
+.when{color:var(--muted);font-size:14px;margin-top:6px}
+.fig-num{font-size:clamp(64px,12vw,112px);color:var(--done);text-align:right;white-space:nowrap}
+.fig-num small{font-size:.4em;color:var(--soft)}
+.bar{display:flex;gap:4px;margin-top:22px;height:34px}
+.seg{position:relative;background:var(--track);border-radius:6px;overflow:hidden}
+.seg i{position:absolute;inset:0 auto 0 0;background:var(--done)}
+.seg b{position:absolute;inset:0 auto 0 0;background:var(--doing)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;margin-top:12px;font-size:14px;color:var(--soft)}
+.legend span{display:flex;justify-content:space-between;gap:8px;border-top:2px solid var(--line);padding-top:6px}
+.legend em{font-style:normal;color:var(--ink);font-weight:600;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.latest{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.pill{display:inline-block;background:var(--hot);color:var(--bg);font-weight:600;font-size:14px;border-radius:999px;padding:2px 12px;margin-bottom:10px}
+video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.points{margin:12px 0 0;padding:0;list-style:none}
+.points li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;color:var(--soft)}
+.points li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border-radius:3px;background:var(--done)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:600 16px Barlow,sans-serif;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--done);color:var(--bg);border-color:var(--done)}
+.tabs button span{opacity:.75;margin-left:6px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.dot{width:14px;height:14px;border-radius:4px;background:var(--track);border:2px solid var(--muted)}
+.done .dot{background:var(--done);border-color:var(--done)}
+.doing .dot{background:var(--doing);border-color:var(--doing)}
+.task small{display:block;color:var(--muted);font-size:13px}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.phase p{color:var(--muted);font-size:14px;margin:6px 0 10px}
+.pbar{height:10px;background:var(--track);border-radius:5px;overflow:hidden;display:flex}
+.pbar i{background:var(--done)}.pbar b{background:var(--doing)}
+.prow{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-top:6px}
+.prow strong{color:var(--ink);white-space:nowrap}
+.phase ul{list-style:none;margin:10px 0 0;padding:0;font-size:15px}
+.phase li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;color:var(--soft)}
+.phase li.done{color:var(--ink)}
+.phase li .dot{width:11px;height:11px;border-width:2px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{padding:8px 12px;font-size:14px;color:var(--soft)}
+.log{list-style:none;margin:0;padding:0;max-width:760px}
+.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.log time{color:var(--muted);font-size:14px;white-space:nowrap}
+.log p{color:var(--soft);font-size:15px}
+.zoom{position:fixed;inset:0;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;padding:16px;z-index:9;cursor:zoom-out}
+.zoom.on{display:flex}
+.zoom img{max-height:92svh;border-radius:8px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.fig-num{text-align:left}.latest{grid-template-columns:minmax(0,1fr)}.bar{height:26px}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1 id="name">Proyecto Botín</h1>
+        <p class="tag" id="tagline"></p>
+        <p class="when" id="updated"></p>
+      </div>
+      <div class="fig-num" id="pct" aria-label="Avance total">–</div>
+    </div>
+    <div class="bar" id="bar" role="img" aria-label="Avance por fase"></div>
+    <div class="legend" id="legend"></div>
+    <p class="note" id="pnote"></p>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap latest">
+      <video id="video" controls playsinline preload="metadata"></video>
+      <div>
+        <span class="pill">Último hito</span>
+        <h2 id="ltitle"></h2>
+        <p class="when" id="ldate"></p>
+        <ul class="points" id="lpoints"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--panel)">
+    <div class="wrap">
+      <h2>Tareas</h2>
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" id="tab-doing" data-k="doing">En desarrollo<span></span></button>
+        <button role="tab" id="tab-todo" data-k="todo">Próximas<span></span></button>
+        <button role="tab" id="tab-done" data-k="done">Hechas<span></span></button>
+      </div>
+      <div class="tasks" id="tasks"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Fases</h2>
+      <div class="phases" id="phases"></div>
+    </div>
+  </section>
+
+  <section class="band" style="background:var(--panel)">
+    <div class="wrap">
+      <h2>Capturas de las pruebas</h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Registro</h2>
+      <ol class="log" id="log"></ol>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">Proyecto personal y no comercial. Capturas y videos del prototipo en desarrollo (greybox): el arte es provisional.</div>
+</footer>
+
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<script src="status.js"></script>
+<script>
+{
+  const S = window.STATUS;
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const $ = id => document.getElementById(id);
+  const LABEL = {done: "Hecha", doing: "En desarrollo", todo: "Próxima"};
+  const fmtDate = d => { const [y, m, day] = String(d).split("-").map(Number); return new Date(y, m - 1, day).toLocaleDateString("es-AR", {day: "numeric", month: "long", year: "numeric"}); };
+  const stats = items => {
+    let total = 0, done = 0, doing = 0;
+    items.forEach(t => { total += t.weight; if (t.state === "done") done += t.weight; if (t.state === "doing") doing += t.weight; });
+    return {total, done, doing, pct: total ? (done + doing / 2) / total * 100 : 0};
+  };
+
+  $("name").textContent = S.project;
+  $("tagline").textContent = S.tagline;
+  $("updated").textContent = "Actualizado el " + fmtDate(S.updated);
+  $("pnote").textContent = S.progressNote;
+
+  const all = S.phases.flatMap(p => p.items.map(t => ({...t, phase: p.name})));
+  const g = stats(all);
+  $("pct").innerHTML = Math.round(g.pct) + "<small>%</small>";
+
+  // One segment per phase, as wide as its weight; blue is done, gold is in progress.
+  $("bar").innerHTML = S.phases.map(p => {
+    const s = stats(p.items);
+    return `<div class="seg" style="flex:${s.total} 1 0" title="${esc(p.name)}"><i style="width:${s.done / s.total * 100}%"></i><b style="left:${s.done / s.total * 100}%;width:${s.doing / s.total * 100}%"></b></div>`;
+  }).join("");
+  $("legend").innerHTML = S.phases.map(p => `<span>${esc(p.name.split(" · ")[0])}<em>${Math.round(stats(p.items).pct)} %</em></span>`).join("");
+
+  const L = S.latest;
+  $("ltitle").textContent = L.title;
+  $("ldate").textContent = fmtDate(L.date);
+  $("lpoints").innerHTML = L.points.map(x => `<li>${esc(x)}</li>`).join("");
+  const v = $("video");
+  v.poster = L.poster; v.src = L.video;
+
+  const tabs = [...document.querySelectorAll("#tabs button")];
+  const show = k => {
+    tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
+    const list = all.filter(t => t.state === k);
+    $("tasks").innerHTML = list.map(t => `<div class="task ${t.state}"><span class="dot"></span><div>${esc(t.name)}<small>${esc(t.phase)}${t.date ? " · " + esc(fmtDate(t.date)) : ""}</small></div></div>`).join("") || `<p class="note">Nada por ahora.</p>`;
+  };
+  tabs.forEach(b => {
+    b.querySelector("span").textContent = all.filter(t => t.state === b.dataset.k).length;
+    b.onclick = () => show(b.dataset.k);
+  });
+  show(all.some(t => t.state === "doing") ? "doing" : "todo");
+
+  $("phases").innerHTML = S.phases.map(p => {
+    const s = stats(p.items);
+    return `<article class="phase"><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p>
+      <div class="pbar"><i style="width:${s.done / s.total * 100}%"></i><b style="width:${s.doing / s.total * 100}%"></b></div>
+      <div class="prow"><span>${p.items.filter(t => t.state === "done").length} de ${p.items.length} tareas</span><strong>${Math.round(s.pct)} %</strong></div>
+      <ul>${p.items.map(t => `<li class="${t.state}" title="${LABEL[t.state]}"><span class="dot"></span>${esc(t.name)}</li>`).join("")}</ul></article>`;
+  }).join("");
+
+  $("gallery").innerHTML = S.gallery.map(x => `<figure class="shot"><img src="${esc(x.src)}" alt="${esc(x.caption)}" loading="lazy"><figcaption>${esc(x.caption)}</figcaption></figure>`).join("");
+  const zoom = $("zoom");
+  $("gallery").onclick = e => { const img = e.target.closest(".shot")?.querySelector("img"); if (!img) return; zoom.querySelector("img").src = img.src; zoom.classList.add("on"); };
+  zoom.onclick = () => zoom.classList.remove("on");
+
+  $("log").innerHTML = S.log.map(x => `<li><time>${esc(fmtDate(x.date))}</time><div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div></li>`).join("");
+}
+</script>
+</body>
+</html>
