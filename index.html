@@ -79,6 +79,14 @@ video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000
 .zoom{position:fixed;inset:0;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;padding:16px;z-index:9;cursor:zoom-out}
 .zoom.on{display:flex}
 .zoom img{max-height:92svh;border-radius:8px}
+.fid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.frow{padding:10px 0;border-top:1px solid var(--line)}
+.frow div{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.frow small{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.ftrack{height:12px;background:var(--track);border-radius:6px;overflow:hidden;margin-top:6px}
+.ftrack i{display:block;height:100%}
+.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:clamp(56px,9vw,88px);line-height:1;color:var(--doing)}
+@media(max-width:760px){.fid{grid-template-columns:minmax(0,1fr)}}
 footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.fig-num{text-align:left}.latest{grid-template-columns:minmax(0,1fr)}.bar{height:26px}}
 </style>
@@ -101,6 +109,17 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 </header>
 
 <main>
+  <section class="band" id="fidsec">
+    <div class="wrap fid">
+      <div>
+        <h2>Parecido con el juego de referencia</h2>
+        <div class="big" id="fidpct"></div>
+        <p class="tag" id="fidnote"></p>
+      </div>
+      <div id="fidrows"></div>
+    </div>
+  </section>
+
   <section class="band">
     <div class="wrap latest">
       <video id="video" controls playsinline preload="metadata"></video>
@@ -182,6 +201,13 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
     return `<div class="seg" style="flex:${s.total} 1 0" title="${esc(p.name)}"><i style="width:${s.done / s.total * 100}%"></i><b style="left:${s.done / s.total * 100}%;width:${s.doing / s.total * 100}%"></b></div>`;
   }).join("");
   $("legend").innerHTML = S.phases.map(p => `<span>${esc(p.name.split(" · ")[0])}<em>${Math.round(stats(p.items).pct)} %</em></span>`).join("");
+
+  const F = S.fidelity;
+  if (F) {
+    $("fidpct").textContent = F.overall + " %";
+    $("fidnote").textContent = F.note;
+    $("fidrows").innerHTML = F.areas.map(a => `<div class="frow"><div><span>${esc(a.name)}</span><span>${esc(a.pct)} %</span></div><div class="ftrack"><i style="width:${Number(a.pct)}%;background:${a.pct >= 30 ? "var(--done)" : "var(--doing)"}"></i></div><small>Falta: ${esc(a.gap)}</small></div>`).join("");
+  } else $("fidsec").remove();
 
   const L = S.latest;
   $("ltitle").textContent = L.title;

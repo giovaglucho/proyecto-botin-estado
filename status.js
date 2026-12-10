@@ -2,19 +2,19 @@ window.STATUS = {
  "project": "Proyecto Botín",
  "tagline": "Juego de policías y ladrones en Rosario: humanos y bots con las mismas reglas. Proyecto personal, no comercial.",
  "updated": "2026-12-10",
- "progressNote": "El porcentaje pondera cada tarea por un peso estimado de esfuerzo: hecho cuenta entero, en desarrollo cuenta la mitad.",
+ "progressNote": "El porcentaje pondera cada tarea por un peso estimado de esfuerzo: hecho cuenta entero, en desarrollo la mitad. Bajó al sumar la Fase 4.",
  "latest": {
-  "title": "M7 · HUD, tienda, prisión y menú",
+  "title": "Comparativa · qué nos falta",
   "date": "2026-12-10",
+  "image": "media/fidelidad.jpg",
   "video": "media/m7_video.mp4",
   "poster": "media/m7_video.jpg",
   "points": [
-   "Menú principal con nombre y bots por rol; la partida corre detrás de los menús",
-   "HUD completo: rol, búsqueda, dinero, minimapa redondo, bolsa, vida, chaleco, arma y bolsillos",
-   "Tienda con Tab junto al mercado negro, la tienda o el reducidor",
-   "Entregarse a la federal, fallo del tribunal y panel del Penal de la Isla",
-   "Ajustes guardados: sensibilidad, campo de visión, escala de la interfaz, volumen",
-   "49 iconos propios; 213 tests automáticos y 4 de escena pasan"
+   "Seis análisis: mecánicas, movimiento y combate, animación y arte, interfaz, sonido, online y contenido",
+   "Fidelidad global estimada 26 %: las reglas están cerca, la presentación lejos",
+   "Lo que más se nota: sin animaciones, sin sonido, mundo de cajas enorme y no se puede salir de la ciudad",
+   "Nueva Fase 4 con ocho hitos (M8–M15), empezando por velocidades, post-proceso y primeros sonidos",
+   "El video es el de M7, el último estado jugable"
   ]
  },
  "phases": [
@@ -146,60 +146,71 @@ window.STATUS = {
    "items": [
     {
      "name": "Repositorio en GitHub y página de estado",
-     "state": "doing",
+     "state": "done",
      "weight": 1
     },
     {
      "name": "Video explicativo por hito",
-     "state": "doing",
+     "state": "done",
      "weight": 1
     }
    ]
   },
   {
-   "id": "f25",
-   "name": "Fase 2.5 · Pulido del prototipo",
-   "summary": "Lo que quedó pendiente de M1–M7 antes de la red.",
+   "id": "f4",
+   "name": "Fase 4 · Fidelidad",
+   "summary": "Acercar presentación, sensación y bucle al juego de referencia, con assets propios o libres.",
    "items": [
     {
-     "name": "Inventario con arrastrar y soltar en la interfaz nueva",
-     "state": "todo",
-     "weight": 1.5
+     "name": "Comparativa por área con el original (6 informes)",
+     "state": "done",
+     "weight": 1,
+     "date": "2026-12-10"
     },
     {
-     "name": "Idiomas y textos (localización)",
-     "state": "todo",
+     "name": "Lectura de especificaciones de los archivos del juego",
+     "state": "doing",
      "weight": 1
     },
     {
-     "name": "Fuentes propias y reasignar teclas",
-     "state": "todo",
-     "weight": 1
-    },
-    {
-     "name": "Calles y navegación con saltos para los bots",
-     "state": "todo",
-     "weight": 2
-    },
-    {
-     "name": "Bots que compran, blanquean y roban cargas",
-     "state": "todo",
-     "weight": 1.5
-    },
-    {
-     "name": "Sonido: disparos, alarmas, sirena, ambiente",
-     "state": "todo",
-     "weight": 1.5
-    },
-    {
-     "name": "Modelos propios de personajes, coches y armas",
+     "name": "M8 · Sensación rápida: velocidades, post-proceso y primeros sonidos",
      "state": "todo",
      "weight": 3
     },
     {
-     "name": "Mapa de Rosario con más detalle",
+     "name": "M9 · Personaje vivo: cápsula, malla real y animaciones",
      "state": "todo",
-     "weight": 2
+     "weight": 5
+    },
+    {
+     "name": "M10 · Ciudad comprimida, salidas, vigilantes y círculo de búsqueda",
+     "state": "todo",
+     "weight": 5
+    },
+    {
+     "name": "M11 · Robos con interior: puertas, trastiendas, salas",
+     "state": "todo",
+     "weight": 5
+    },
+    {
+     "name": "M12 · Combate completo: retroceso, granadas, golpe, agua",
+     "state": "todo",
+     "weight": 3
+    },
+    {
+     "name": "M13 · Coches con tracción, derrape, sonido y sirena",
+     "state": "todo",
+     "weight": 3
+    },
+    {
+     "name": "M14 · Interfaz final: inventario, marcadores, teclas",
+     "state": "todo",
+     "weight": 3
+    },
+    {
+     "name": "M15 · Bucle completo: inicio guiado, armas, envíos, guardado",
+     "state": "todo",
+     "weight": 3
     }
    ]
   },
@@ -242,6 +253,10 @@ window.STATUS = {
   }
  ],
  "gallery": [
+  {
+   "src": "media/fidelidad.jpg",
+   "caption": "Comparativa · fidelidad estimada por área"
+  },
   {
    "src": "media/m7_playtest.jpg",
    "caption": "M7 · Tienda civil sobre el HUD nuevo"
@@ -286,6 +301,11 @@ window.STATUS = {
  "log": [
   {
    "date": "2026-12-10",
+   "title": "Comparativa con el juego de referencia",
+   "text": "Seis análisis por área: fidelidad global estimada 26 %. Nueva Fase 4 con los hitos M8–M15 para cerrar la brecha."
+  },
+  {
+   "date": "2026-12-10",
    "title": "Página de estado y repositorio",
    "text": "Código en un repo privado, esta página pública y un video por hito."
   },
@@ -319,5 +339,42 @@ window.STATUS = {
    "title": "M0–M2 terminados",
    "text": "Proyecto Unity, personaje, inventario en celdas y combate."
   }
- ]
+ ],
+ "fidelity": {
+  "overall": 26,
+  "image": "media/fidelidad.jpg",
+  "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio.",
+  "areas": [
+   {
+    "name": "Mecánicas y bucle",
+    "pct": 41,
+    "gap": "Salir de la ciudad, robos con interior, vigilantes, círculo de búsqueda"
+   },
+   {
+    "name": "Movimiento, físicas y combate",
+    "pct": 33,
+    "gap": "Controlador con cápsula, retroceso, coches con tracción y derrape"
+   },
+   {
+    "name": "HUD, interfaz y menús",
+    "pct": 33,
+    "gap": "Inventario con arrastrar, marcadores en el mundo, feedback de combate"
+   },
+   {
+    "name": "Online, IA y contenido",
+    "pct": 20,
+    "gap": "Red, más armas y envíos jugables, primera partida guiada"
+   },
+   {
+    "name": "Animación, arte y mundo",
+    "pct": 14,
+    "gap": "Personaje real con animaciones, post-proceso, ciudad comprimida"
+   },
+   {
+    "name": "Sonido",
+    "pct": 5,
+    "gap": "Todo: disparos, coches, alarmas, ambiente"
+   }
+  ]
+ }
 };
