@@ -309,6 +309,11 @@ window.STATUS = {
  "log": [
   {
    "date": "2026-12-10",
+   "title": "Mediciones del juego de referencia",
+   "text": "Sonidos propios reajustados a métricas medidas (distancia media 1,01 → 0,45; nuevos: acierto a la cabeza y sirena). Jugando se verificó el encuadre de la cámara y se corrigieron el salto (0,7 s en el aire) y la aceleración. Teclas de hombro, enfundar y agacharse alineadas."
+  },
+  {
+   "date": "2026-12-10",
    "title": "M8 · Sensación rápida",
    "text": "Velocidades, cámara y sensación de arma con los datos del original; post-proceso arreglado; 28 sonidos propios; coches con sus km/h por modelo. 222 tests en verde."
   },
@@ -354,9 +359,9 @@ window.STATUS = {
   }
  ],
  "fidelity": {
-  "overall": 30,
+  "overall": 31,
   "image": "media/fidelidad.jpg",
-  "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio. Actualizada tras M8.",
+  "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio. Actualizada tras M8 y las mediciones de sonido y movimiento.",
   "areas": [
    {
     "name": "Mecánicas y bucle",
@@ -365,7 +370,7 @@ window.STATUS = {
    },
    {
     "name": "Movimiento, físicas y combate",
-    "pct": 40,
+    "pct": 42,
     "gap": "Controlador con cápsula, coches con tracción y derrape, granadas"
    },
    {
@@ -385,7 +390,7 @@ window.STATUS = {
    },
    {
     "name": "Sonido",
-    "pct": 20,
+    "pct": 26,
     "gap": "Ambiente, motor con marchas, voces, mezcla y sonidos medidos de referencia"
    }
   ]
