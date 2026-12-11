@@ -4,20 +4,19 @@ window.STATUS = {
  "updated": "2026-12-11",
  "progressNote": "El porcentaje pondera tareas por esfuerzo: hecho cuenta entero, en desarrollo la mitad. Aviso honesto: hasta el 11/12 marcaba 47 % con un juego que no se podía jugar. Las reglas funcionaban en la simulación y en las pruebas, pero la ciudad era un llano vacío de 17 km y los robos no tenían interior. Ese día se re-pesaron las tareas que hacen que se juegue como el original (ciudad, interiores, personaje, bucle), y bajó aunque se avanzó.",
  "latest": {
-  "title": "Ciudad · Rosario compacta con locales",
+  "title": "Puertas · trastienda, puerta trasera y oficina con llave",
   "date": "2026-12-11",
-  "image": "media/ciudad_calle.jpg",
-  "video": "media/ciudad_video.mp4",
-  "poster": "media/ciudad_video.jpg",
+  "image": "media/puertas_romper.jpg",
+  "video": "media/puertas_video.mp4",
+  "poster": "media/puertas_video.jpg",
   "points": [
-   "La ciudad dejó de ser un llano vacío de 17 km: ahora es Rosario compacta a escala 1:10, con unos 1,3 km de tierra por lado",
-   "Calles con carriles y sendas peatonales, veredas con cordón, callejones con contenedores, plazas con fuentes, río, isla del penal, puente y autopista",
-   "Unas 1 700 fachadas con ventanas, vidrieras y letreros propios",
-   "Los 28 robos son locales con interior: vidriera, mostrador con la caja, góndolas con la mercadería, trastienda y puerta trasera al callejón",
-   "Robo probado en el build: máscara, mantener F sobre la mercadería, la bolsa se llena y suena la alarma del local",
-   "Dos salidas, puente y autopista, marcadas en el minimapa: el ladrón que llega sale con la bolsa, sin búsqueda, y vuelve como civil",
-   "Más gente en la calle (10 civiles, 3 policías, 3 ladrones) y etiquetas de los bots solo con F3",
-   "Pendiente: puertas con cerradura, vigilantes, personaje con animaciones y nombres propios para los objetos"
+   "Cada local tiene la trastienda cerrada con llave y una puerta trasera de metal al callejón; desde adentro se abren a mano",
+   "Romper (mantener E, 2 s): la puerta cede y la alarma del local suena 10 s después",
+   "Ganzúa en silencio (mantener F, 5 s): gasta una ganzúa y no suena nada",
+   "15 locales tienen oficina con llave propia, como en los datos públicos; adentro van las cajas fuertes. Las de tarjeta no aceptan ganzúa",
+   "Las puertas se vuelven a cerrar con llave a los 3 minutos, cuando no queda nadie adentro",
+   "Los bots abren las puertas que les quedan en el camino; los que no pueden, las esquivan",
+   "Probado jugando el build de Windows; 264 pruebas automáticas en verde"
   ]
  },
  "phases": [
@@ -200,9 +199,10 @@ window.STATUS = {
      "weight": 10
     },
     {
-     "name": "M11 · Robos con interior: locales con mostrador, góndolas y trastienda (hecho); faltan puertas, armario y salas",
+     "name": "M11 · Robos con interior: locales, trastienda, puertas (romper o ganzúa) y oficina con llave (hecho); faltan armario con ventana y vigilantes",
      "state": "doing",
-     "weight": 10
+     "weight": 10,
+     "image": "media/puertas_romper.jpg"
     },
     {
      "name": "M12 · Combate completo: retroceso, granadas, golpe, agua",
@@ -266,6 +266,18 @@ window.STATUS = {
  ],
  "gallery": [
   {
+   "src": "media/puertas_romper.jpg",
+   "caption": "Puertas · Trastienda rota: la alarma suena en 10 s"
+  },
+  {
+   "src": "media/puertas_oficina.jpg",
+   "caption": "Puertas · La oficina, abierta con su llave"
+  },
+  {
+   "src": "media/puertas_ganzua.jpg",
+   "caption": "Puertas · Trastienda abierta con ganzúa, sin ruido"
+  },
+  {
    "src": "media/ciudad_robo.jpg",
    "caption": "Ciudad · Robo dentro de la Joyería Peatonal Córdoba"
   },
@@ -323,6 +335,11 @@ window.STATUS = {
   }
  ],
  "log": [
+  {
+   "date": "2026-12-11",
+   "title": "Puertas, trastienda y oficina",
+   "text": "Los locales ya tienen puertas como el original: la trastienda y la puerta trasera están cerradas con llave; se rompen (suena la alarma a los 10 s) o se abren con ganzúa en silencio. 15 locales tienen una oficina con llave o tarjeta, con las cajas fuertes adentro. Falta el armario de la oficina con su ventana y los vigilantes, así que M11 sigue en desarrollo."
+  },
   {
    "date": "2026-12-11",
    "title": "La ciudad, rehecha para poder jugar",
@@ -387,12 +404,12 @@ window.STATUS = {
  "fidelity": {
   "overall": 33,
   "image": "media/fidelidad.jpg",
-  "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio. Actualizada el 11/12 con la ciudad compacta, los locales con interior y las salidas.",
+  "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio. Actualizada el 11/12 con las puertas, la trastienda y la oficina con llave.",
   "areas": [
    {
     "name": "Mecánicas y bucle",
-    "pct": 47,
-    "gap": "Puertas con cerradura, vigilantes, círculo de búsqueda, volver al motel al salir"
+    "pct": 50,
+    "gap": "Vigilantes, círculo de búsqueda, armario de oficina con ventana, volver al motel al salir"
    },
    {
     "name": "Movimiento, físicas y combate",
