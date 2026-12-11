@@ -1,22 +1,22 @@
 {
   "project": "Proyecto Botín",
   "tagline": "Juego de policías y ladrones en Rosario: humanos y bots con las mismas reglas. Proyecto personal, no comercial.",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "progressNote": "El porcentaje pondera cada tarea por un peso estimado de esfuerzo: hecho cuenta entero, en desarrollo la mitad. Bajó al sumar la Fase 4.",
   "latest": {
-    "title": "M8 · Sensación rápida",
-    "date": "2026-12-10",
-    "image": "media/m8_playtest.jpg",
-    "video": "media/m8_video.mp4",
-    "poster": "media/m8_video.jpg",
+    "title": "Basura · Buscar en contenedores",
+    "date": "2026-12-11",
+    "image": "media/basura_playtest.jpg",
+    "video": "media/basura_video.mp4",
+    "poster": "media/basura_video.jpg",
     "points": [
-      "Velocidades a pie del archivo de datos del original: trote 4,25, sprint 6, agachado 2,25; más lento armado, apuntando, con carga y rendido",
-      "Cámara con las poses y transiciones del original: sprint, agachado, derribado y coche; cambio de hombro con Q",
-      "Disparo con dispersión que crece por bala, patada de cámara, retroceso por arma y temblor al recibir impactos",
-      "Post-proceso que antes no se dibujaba: bloom, color, viñeta y oclusión ambiental con los valores de la ciudad",
-      "Primeros 28 sonidos propios, sintetizados por código: disparos por tipo de arma, pasos, impactos, alarma, taladro, motor e interfaz",
-      "Coches con sus km/h publicadas por modelo y avisos que se apilan en pantalla",
-      "Este es el primer video con sonido"
+      "Medido jugando en 44 tomas grabadas, con detección automática de la barra de búsqueda y lectura de los avisos",
+      "Contenedores de basura: se busca manteniendo E, en 9 pasos de 0,75 s; soltar solo pierde el paso en curso",
+      "Cada objeto entra a la bolsa 0,25 s después del paso, con su aviso: en fila cada 0,55 s, tres a la vista, 3,5 s cada uno",
+      "Qué sale: unas 15 de basura por contenedor, efectivo de $117 a $396 y objetos rotos o perdidos, con probabilidades sacadas de 14 contenedores vaciados",
+      "Al vaciarlo llega un aviso con corona +1 y el contenedor queda sin cartel hasta reponerse",
+      "Papeleras con un solo objeto y fuentes con monedas en las plazas",
+      "Raspadita que se comprueba y billetera que se busca desde la bolsa"
     ]
   },
   "phases": [
@@ -74,7 +74,7 @@
         },
         {
           "name": "Mediciones dentro del juego (velocidades, tiempos de alarma)",
-          "state": "todo",
+          "state": "doing",
           "weight": 1
         }
       ]
@@ -180,6 +180,13 @@
           "weight": 3,
           "date": "2026-12-10",
           "image": "media/m8_playtest.jpg"
+        },
+        {
+          "name": "Basura: contenedores, papeleras y fuentes medidos en 44 tomas",
+          "state": "done",
+          "weight": 2,
+          "date": "2026-12-11",
+          "image": "media/basura_playtest.jpg"
         },
         {
           "name": "M9 · Personaje vivo: cápsula, malla real y animaciones",
@@ -307,7 +314,16 @@
     }
   ],
   "log": [
-    {"date": "2026-12-10", "title": "Mediciones del juego de referencia", "text": "Sonidos propios reajustados a métricas medidas (distancia media 1,01 → 0,45; nuevos: acierto a la cabeza y sirena). Jugando se verificó el encuadre de la cámara y se corrigieron el salto (0,7 s en el aire) y la aceleración. Teclas de hombro, enfundar y agacharse alineadas."},
+    {
+      "date": "2026-12-11",
+      "title": "Basura: medida y en el juego",
+      "text": "Se estudiaron 44 tomas grabadas buscando en la basura: barra de búsqueda, pasos, qué sale, cómo entra a la bolsa y los avisos. Ya está en el juego con contenedores, papeleras, fuentes, raspadita y billetera, y se probó en el build."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Mediciones del juego de referencia",
+      "text": "Sonidos propios reajustados a métricas medidas (distancia media 1,01 → 0,45; nuevos: acierto a la cabeza y sirena). Jugando se verificó el encuadre de la cámara y se corrigieron el salto (0,7 s en el aire) y la aceleración. Teclas de hombro, enfundar y agacharse alineadas."
+    },
     {
       "date": "2026-12-10",
       "title": "M8 · Sensación rápida",
