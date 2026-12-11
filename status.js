@@ -2,21 +2,22 @@ window.STATUS = {
  "project": "Proyecto Botín",
  "tagline": "Juego de policías y ladrones en Rosario: humanos y bots con las mismas reglas. Proyecto personal, no comercial.",
  "updated": "2026-12-11",
- "progressNote": "El porcentaje pondera cada tarea por un peso estimado de esfuerzo: hecho cuenta entero, en desarrollo la mitad. Bajó al sumar la Fase 4.",
+ "progressNote": "El porcentaje pondera tareas por esfuerzo: hecho cuenta entero, en desarrollo la mitad. Aviso honesto: hasta el 11/12 marcaba 47 % con un juego que no se podía jugar. Las reglas funcionaban en la simulación y en las pruebas, pero la ciudad era un llano vacío de 17 km y los robos no tenían interior. Ese día se re-pesaron las tareas que hacen que se juegue como el original (ciudad, interiores, personaje, bucle), y bajó aunque se avanzó.",
  "latest": {
-  "title": "Basura · Buscar en contenedores",
+  "title": "Ciudad · Rosario compacta con locales",
   "date": "2026-12-11",
-  "image": "media/basura_playtest.jpg",
-  "video": "media/basura_video.mp4",
-  "poster": "media/basura_video.jpg",
+  "image": "media/ciudad_calle.jpg",
+  "video": "media/ciudad_video.mp4",
+  "poster": "media/ciudad_video.jpg",
   "points": [
-   "Medido jugando en 44 tomas grabadas, con detección automática de la barra de búsqueda y lectura de los avisos",
-   "Contenedores de basura: se busca manteniendo E, en 9 pasos de 0,75 s; soltar solo pierde el paso en curso",
-   "Cada objeto entra a la bolsa 0,25 s después del paso, con su aviso: en fila cada 0,55 s, tres a la vista, 3,5 s cada uno",
-   "Qué sale: unas 15 de basura por contenedor, efectivo de $117 a $396 y objetos rotos o perdidos, con probabilidades sacadas de 14 contenedores vaciados",
-   "Al vaciarlo llega un aviso con corona +1 y el contenedor queda sin cartel hasta reponerse",
-   "Papeleras con un solo objeto y fuentes con monedas en las plazas",
-   "Raspadita que se comprueba y billetera que se busca desde la bolsa"
+   "La ciudad dejó de ser un llano vacío de 17 km: ahora es Rosario compacta a escala 1:10, con unos 1,3 km de tierra por lado",
+   "Calles con carriles y sendas peatonales, veredas con cordón, callejones con contenedores, plazas con fuentes, río, isla del penal, puente y autopista",
+   "Unas 1 700 fachadas con ventanas, vidrieras y letreros propios",
+   "Los 28 robos son locales con interior: vidriera, mostrador con la caja, góndolas con la mercadería, trastienda y puerta trasera al callejón",
+   "Robo probado en el build: máscara, mantener F sobre la mercadería, la bolsa se llena y suena la alarma del local",
+   "Dos salidas, puente y autopista, marcadas en el minimapa: el ladrón que llega sale con la bolsa, sin búsqueda, y vuelve como civil",
+   "Más gente en la calle (10 civiles, 3 policías, 3 ladrones) y etiquetas de los bots solo con F3",
+   "Pendiente: puertas con cerradura, vigilantes, personaje con animaciones y nombres propios para los objetos"
   ]
  },
  "phases": [
@@ -81,8 +82,8 @@ window.STATUS = {
   },
   {
    "id": "f2",
-   "name": "Fase 2 · Prototipo jugable (M0–M7)",
-   "summary": "Simulación a 20 Hz separada de la vista, en Unity 6, con tests en cada hito.",
+   "name": "Fase 2 · Reglas y simulación (M0–M7)",
+   "summary": "Simulación a 20 Hz separada de la vista, en Unity 6, con tests en cada hito. Las reglas funcionan; solas no alcanzaban para jugar.",
    "items": [
     {
      "name": "M0 · Proyecto, módulos y carga de datos validada",
@@ -161,7 +162,7 @@ window.STATUS = {
   {
    "id": "f4",
    "name": "Fase 4 · Fidelidad",
-   "summary": "Acercar presentación, sensación y bucle al juego de referencia, con assets propios o libres.",
+   "summary": "Que se juegue como el juego de referencia: ciudad, interiores, personaje, sensación y bucle, con assets propios o libres.",
    "items": [
     {
      "name": "Comparativa por área con el original (6 informes)",
@@ -191,37 +192,37 @@ window.STATUS = {
     {
      "name": "M9 · Personaje vivo: cápsula, malla real y animaciones",
      "state": "todo",
-     "weight": 5
+     "weight": 10
     },
     {
-     "name": "M10 · Ciudad comprimida, salidas, vigilantes y círculo de búsqueda",
-     "state": "todo",
-     "weight": 5
+     "name": "M10 · Ciudad compacta y salidas (hecho); faltan vigilantes y círculo de búsqueda",
+     "state": "doing",
+     "weight": 10
     },
     {
-     "name": "M11 · Robos con interior: puertas, trastiendas, salas",
-     "state": "todo",
-     "weight": 5
+     "name": "M11 · Robos con interior: locales con mostrador, góndolas y trastienda (hecho); faltan puertas, armario y salas",
+     "state": "doing",
+     "weight": 10
     },
     {
      "name": "M12 · Combate completo: retroceso, granadas, golpe, agua",
      "state": "todo",
-     "weight": 3
+     "weight": 5
     },
     {
      "name": "M13 · Coches con tracción, derrape, sonido y sirena",
      "state": "todo",
-     "weight": 3
+     "weight": 5
     },
     {
      "name": "M14 · Interfaz final: inventario, marcadores, teclas",
      "state": "todo",
-     "weight": 3
+     "weight": 6
     },
     {
      "name": "M15 · Bucle completo: inicio guiado, armas, envíos, guardado",
      "state": "todo",
-     "weight": 3
+     "weight": 8
     }
    ]
   },
@@ -264,6 +265,14 @@ window.STATUS = {
   }
  ],
  "gallery": [
+  {
+   "src": "media/ciudad_robo.jpg",
+   "caption": "Ciudad · Robo dentro de la Joyería Peatonal Córdoba"
+  },
+  {
+   "src": "media/ciudad_calle.jpg",
+   "caption": "Ciudad · Vereda frente a la plaza"
+  },
   {
    "src": "media/m8_playtest.jpg",
    "caption": "M8 · Ráfaga con dispersión, patada y sonido propio"
@@ -314,6 +323,11 @@ window.STATUS = {
   }
  ],
  "log": [
+  {
+   "date": "2026-12-11",
+   "title": "La ciudad, rehecha para poder jugar",
+   "text": "El juego no se podía jugar: la ciudad era un llano de 17 km con cajas y los robos no tenían interior. Se rehízo: Rosario compacta 1:10 con calles, veredas, callejones, plazas, río, puente y autopista; los 28 robos son locales con interior; hay dos salidas que sacan al ladrón con el botín. Se corrigió el porcentaje de esta página, que pesaba poco lo que hace jugable al juego."
+  },
   {
    "date": "2026-12-11",
    "title": "Basura: medida y en el juego",
@@ -371,14 +385,14 @@ window.STATUS = {
   }
  ],
  "fidelity": {
-  "overall": 31,
+  "overall": 33,
   "image": "media/fidelidad.jpg",
-  "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio. Actualizada tras M8 y las mediciones de sonido y movimiento.",
+  "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio. Actualizada el 11/12 con la ciudad compacta, los locales con interior y las salidas.",
   "areas": [
    {
     "name": "Mecánicas y bucle",
-    "pct": 41,
-    "gap": "Salir de la ciudad, robos con interior, vigilantes, círculo de búsqueda"
+    "pct": 47,
+    "gap": "Puertas con cerradura, vigilantes, círculo de búsqueda, volver al motel al salir"
    },
    {
     "name": "Movimiento, físicas y combate",
@@ -397,8 +411,8 @@ window.STATUS = {
    },
    {
     "name": "Animación, arte y mundo",
-    "pct": 17,
-    "gap": "Personaje real con animaciones, ciudad comprimida, materiales"
+    "pct": 28,
+    "gap": "Personaje real con animaciones, interiores falsos en ventanas, materiales y props"
    },
    {
     "name": "Sonido",
