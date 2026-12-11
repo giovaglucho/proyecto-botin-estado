@@ -4,19 +4,21 @@
   "updated": "2026-12-11",
   "progressNote": "El porcentaje pondera tareas por esfuerzo: hecho cuenta entero, en desarrollo la mitad. Aviso honesto: hasta el 11/12 marcaba 47 % con un juego que no se podía jugar. Las reglas funcionaban en la simulación y en las pruebas, pero la ciudad era un llano vacío de 17 km y los robos no tenían interior. Ese día se re-pesaron las tareas que hacen que se juegue como el original (ciudad, interiores, personaje, bucle), y bajó aunque se avanzó.",
   "latest": {
-    "title": "Puertas · trastienda, puerta trasera y oficina con llave",
+    "title": "Teclas, ajustes, menú, HUD e inventario como el original",
     "date": "2026-12-11",
-    "image": "media/puertas_romper.jpg",
-    "video": "media/puertas_video.mp4",
-    "poster": "media/puertas_video.jpg",
+    "image": "media/interfaz_hud.jpg",
+    "video": "media/interfaz_video.mp4",
+    "poster": "media/interfaz_video.jpg",
     "points": [
-      "Cada local tiene la trastienda cerrada con llave y una puerta trasera de metal al callejón; desde adentro se abren a mano",
-      "Romper (mantener E, 2 s): la puerta cede y la alarma del local suena 10 s después",
-      "Ganzúa en silencio (mantener F, 5 s): gasta una ganzúa y no suena nada",
-      "15 locales tienen oficina con llave propia, como en los datos públicos; adentro van las cajas fuertes. Las de tarjeta no aceptan ganzúa",
-      "Las puertas se vuelven a cerrar con llave a los 3 minutos, cuando no queda nadie adentro",
-      "Los bots abren las puertas que les quedan en el camino; los que no pueden, las esquivan",
-      "Probado jugando el build de Windows; 264 pruebas automáticas en verde"
+      "Todas las teclas del original, leídas de sus valores por defecto: M mapa, Tab inventario, F mantenida para la máscara, E con la rueda para elegir qué usar, Esc menú. Todas se pueden cambiar",
+      "Las que todavía no tienen función (chat, grupo, banda, correo…) avisan «todavía no» en lugar de no hacer nada",
+      "Ajustes con las 5 pestañas del original y todas sus opciones; las que dependen del multijugador o de piezas que faltan aparecen en gris con el motivo",
+      "Sin el cartel azul: menú principal con la cámara sobre Rosario, pantalla de carga y menú lateral con Esc",
+      "HUD nuevo con las medidas del original: minimapa arriba a la izquierda, brújula, temporizador de alarma, chat de la ciudad, vida abajo, botones de acción y una pista de uso con el motivo en rojo",
+      "Inventario como panel a la derecha, con mochila, equipo, bolsillos y ficha del objeto",
+      "Un objetivo arriba a la derecha dice el paso siguiente: elegir un local, robarlo, vender o salir con el botín",
+      "Modo normal limpio para jugar y grabar; los datos de desarrollo solo con el modo desarrollador",
+      "Probado jugando el build de Windows; 269 pruebas automáticas en verde"
     ]
   },
   "phases": [
@@ -215,9 +217,11 @@
           "weight": 5
         },
         {
-          "name": "M14 · Interfaz final: inventario, marcadores, teclas",
-          "state": "todo",
-          "weight": 6
+          "name": "M14 · Interfaz: teclas, ajustes, menú, HUD e inventario como el original (hecho); faltan marcadores en el mundo y arrastrar objetos",
+          "state": "doing",
+          "weight": 6,
+          "image": "media/interfaz_hud.jpg",
+          "date": "2026-12-11"
         },
         {
           "name": "M15 · Bucle completo: inicio guiado, armas, envíos, guardado",
@@ -265,6 +269,18 @@
     }
   ],
   "gallery": [
+    {
+      "src": "media/interfaz_menu.jpg",
+      "caption": "Interfaz · Menú principal sobre Rosario"
+    },
+    {
+      "src": "media/interfaz_hud.jpg",
+      "caption": "Interfaz · HUD nuevo, como civil"
+    },
+    {
+      "src": "media/interfaz_inventario.jpg",
+      "caption": "Interfaz · Inventario con la ficha del objeto"
+    },
     {
       "src": "media/puertas_romper.jpg",
       "caption": "Puertas · Trastienda rota: la alarma suena en 10 s"
@@ -337,6 +353,11 @@
   "log": [
     {
       "date": "2026-12-11",
+      "title": "Teclas, ajustes y HUD como el original",
+      "text": "Las teclas ahora son las del original y se pueden cambiar; los ajustes tienen sus cinco pestañas con todas las opciones; el inicio es un menú principal y no un cartel; el HUD y el inventario siguen sus medidas. Se agregó un objetivo en pantalla con el paso siguiente de la partida y se separó el modo desarrollador del normal. Faltan los marcadores en el mundo, arrastrar objetos en el inventario y el resto del ciclo (motel, acusación, vigilantes)."
+    },
+    {
+      "date": "2026-12-11",
       "title": "Puertas, trastienda y oficina",
       "text": "Los locales ya tienen puertas como el original: la trastienda y la puerta trasera están cerradas con llave; se rompen (suena la alarma a los 10 s) o se abren con ganzúa en silencio. 15 locales tienen una oficina con llave o tarjeta, con las cajas fuertes adentro. Falta el armario de la oficina con su ventana y los vigilantes, así que M11 sigue en desarrollo."
     },
@@ -402,9 +423,9 @@
     }
   ],
   "fidelity": {
-    "overall": 33,
+    "overall": 35,
     "image": "media/fidelidad.jpg",
-    "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio. Actualizada el 11/12 con las puertas, la trastienda y la oficina con llave.",
+    "note": "Estimación por área a partir de la documentación, el código y fuentes públicas; notas y pesos son criterio propio. Actualizada el 11/12 con las teclas, los ajustes, el HUD y el inventario.",
     "areas": [
       {
         "name": "Mecánicas y bucle",
@@ -418,8 +439,8 @@
       },
       {
         "name": "HUD, interfaz y menús",
-        "pct": 33,
-        "gap": "Inventario con arrastrar, marcadores en el mundo, feedback de combate"
+        "pct": 45,
+        "gap": "Marcadores en el mundo, arrastrar y dividir en el inventario, desenfoque detrás de los menús, feedback de combate"
       },
       {
         "name": "Online, IA y contenido",
