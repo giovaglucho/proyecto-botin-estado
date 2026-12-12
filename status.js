@@ -4,17 +4,17 @@ window.STATUS = {
  "updated": "2026-12-11",
  "progressNote": "El porcentaje pondera tareas por esfuerzo: hecho cuenta entero, en desarrollo la mitad. El 11/12 el alcance creció: entra todo el original (estado de 7 días, distritos, tierras, clanes). Por eso bajó aunque no se perdió nada. La fidelidad con el original se mide aparte, sistema por sistema, leyendo el código: 76 % hoy, meta 90 %.",
  "latest": {
-  "title": "M26 · Producción en la base",
+  "title": "M33 · Arte de Rosario (primera pasada)",
   "date": "2026-12-11",
-  "image": "media/m26_03_talleres.jpg",
+  "image": "media/m33_esquina.jpg",
   "points": [
-   "La base produce contrabando propio (decisión A6): un taller de estampado de camisetas truchas y una fraccionadora de perfumes réplica, con los pasos, tiempos y números del cuarto de cultivo y el laboratorio del original",
-   "Las 19 piezas de la rama Producción se investigan con El Mago y se compran en Terrenos → «Muebles y anexos»; en el lote aparecen dos galpones de chapa con las máquinas adentro",
-   "Taller: hasta 6 mesas con 6 matrices cada una; ventilador, bomba y lámpara la aceleran. Cada tanda tarda 10 h del estado (6,7 h con todo), se cosecha en 5 s y da 2 a 4 fardos para el reducidor; la matriz se puede levantar y vender al contrabandista",
-   "Fraccionadora: el alambique (I a III, con humo sobre el techo) convierte bidones de esencia en perfume base de rareza al azar; la cámara de reposo lo estaciona y la mesa de envasado lo pasa a 30 frascos",
-   "La represa del distrito da fardos de más y el laboratorio acorta un 20 % el ciclo de perfumes; todo sigue con el reloj del estado y llega un correo cuando hay algo listo",
-   "Matrices y bidones se encuentran junto a los ranchos de El Campo",
-   "Los inquilinos bot juntan para el taller, lo montan y cosechan con las mismas reglas"
+   "Imagen limpia: sin parpadeo en veredas, pisos y techos; MSAA ×4 + SMAA y sombras en cascadas",
+   "Calles de Rosario: cordón de 18 cm con chaflán, esquinas redondeadas con rampa y cordón amarillo, bocas de tormenta, sendas a los dos lados",
+   "Plátanos de hojas recortadas en cazuela, postes de luz torneados con cesto, chapas verdes con nombres de calles de Rosario y paradas de colectivo",
+   "Fachadas con alféizares, cornisas, balcones con baranda de hierro, aires, medianeras ciegas, parapetos, tanques y antenas",
+   "Carteles de los locales con letras con espesor iluminadas (fuentes libres DejaVu, mallas de Blender), nada de fuente pegada",
+   "El Campo: alambrados de postes e hilos, ranchos de chapa con galería y un molino con su tanque australiano",
+   "Falta: props de robos e interiores, semáforos, autos estacionados y arte propio del motel, penal, abasto y loteo"
   ]
  },
  "phases": [
@@ -357,8 +357,9 @@ window.STATUS = {
     },
     {
      "name": "M33 · Arte de Rosario y de los lugares",
-     "state": "todo",
-     "weight": 4
+     "state": "doing",
+     "weight": 4,
+     "date": "2026-12-11"
     },
     {
      "name": "M34 · Sonido completo",
@@ -406,6 +407,18 @@ window.STATUS = {
   }
  ],
  "gallery": [
+  {
+   "src": "media/m33_antes_despues.jpg",
+   "caption": "M33 · Antes y después en las mismas vistas: fachada, calle, joyería, interior, motel, El Campo, penal y loteo"
+  },
+  {
+   "src": "media/m33_esquina.jpg",
+   "caption": "M33 · Una esquina de Rosario: cordón con rampa y pintura, boca de tormenta, chapas de calle y plátanos"
+  },
+  {
+   "src": "media/m33_campo.jpg",
+   "caption": "M33 · El Campo con los alambrados nuevos"
+  },
   {
    "src": "media/m26_03_talleres.jpg",
    "caption": "M26 · Los dos galpones: el taller de estampado y la fraccionadora de perfumes"
@@ -902,6 +915,11 @@ window.STATUS = {
  "log": [
   {
    "date": "2026-12-11",
+   "title": "M33: arte de Rosario, primera pasada",
+   "text": "El juego dejó de parecer un greybox. Se limpió la imagen (capas del suelo separadas, sin parpadeo; antialias MSAA ×4 + SMAA; sombras en cascadas), las calles tienen cordón de verdad con rampas, cordón pintado, bocas de tormenta, plátanos, postes y chapas con nombres de calles de Rosario, los edificios tienen alféizares, cornisas, balcones, medianeras y techos con tanques, y los carteles usan letras con espesor iluminadas. El Campo suma alambrados, ranchos y un molino. Rinde casi igual (−1 a −9 % con los mismos ajustes, todo muy arriba de 60 fps). Falta el arte propio de los interiores y de cada lugar."
+  },
+  {
+   "date": "2026-12-11",
    "title": "M26: producción en la base",
    "text": "La base ya produce. Para no tener drogas en el juego (decisión A6), el cuarto de cultivo del original es un taller de estampado de camisetas truchas y el laboratorio es una fraccionadora de perfumes réplica; los pasos, tiempos y números son los del original. Las 19 piezas se investigan con El Mago y se compran en Terrenos, y en el lote aparecen dos galpones de chapa. En el taller se ponen matrices en hasta 6 mesas; cada tanda se cosecha en 5 s y da fardos para el reducidor. En la fraccionadora, el alambique echa humo mientras convierte bidones de esencia en perfume base, la cámara lo estaciona y la mesa de envasado lo pasa a frascos. Los edificios del distrito ayudan (represa y laboratorio), llega un correo cuando hay algo listo y los inquilinos bot montan su taller y cosechan. En la prueba del build armamos los dos galpones en Las Islas, cosechamos 4 fardos y sacamos 30 frascos premium. Fidelidad con el original: 74 % (junto con M27)."
   },
@@ -1067,9 +1085,9 @@ window.STATUS = {
   }
  ],
  "fidelity": {
-  "overall": 76,
+  "overall": 77,
   "image": "media/fidelidad.jpg",
-  "note": "Medida el 11/12 (después de M30 y M26) con docs/24 y src/tools/fidelity.py: 73 sistemas de la investigación de punta a punta más la presentación, cada uno con peso 1–10 y nota 0–5 leída del código. Las tierras cuentan con lotes, muebles y dueños de loteo que cobran alquiler e impuestos, y producción; faltan los asaltos. Los clanes ya pujan, pelean y conquistan locales y distritos. Meta: ≥ 90 %, que se cruza al cerrar M30.",
+  "note": "Medida el 11/12 (después de M30, M26 y la primera pasada de M33) con docs/24 y src/tools/fidelity.py: 73 sistemas de la investigación de punta a punta más la presentación, cada uno con peso 1–10 y nota 0–5 leída del código. Las tierras cuentan con lotes, muebles y dueños de loteo que cobran alquiler e impuestos, y producción; faltan los asaltos. Los clanes ya pujan, pelean y conquistan locales y distritos. Meta: ≥ 90 %, que se cruza al cerrar M30.",
   "areas": [
    {
     "name": "Extras y meta",
@@ -1083,7 +1101,7 @@ window.STATUS = {
    },
    {
     "name": "Presentación, bots y red",
-    "pct": 59,
+    "pct": 62,
     "gap": "Arte del mundo, Personaje y animación, Multijugador de pocos jugadores"
    },
    {
